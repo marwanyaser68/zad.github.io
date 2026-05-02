@@ -1,0 +1,1063 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --zad-green-dark: #1E4D2B;
+    --zad-green-mid: #2E7D4F;
+    --zad-green-light: #4CAF7A;
+    --zad-mango: #D4900A;
+    --zad-mango-light: #F2B827;
+    --zad-earth: #8B6340;
+    --zad-beige: #F5EFE0;
+    --zad-cream: #FAF6EE;
+    --zad-white: #FFFFFF;
+    --font-ar: 'Tajawal', sans-serif;
+    --font-display: 'Playfair Display', serif;
+  }
+
+  body {
+    font-family: var(--font-ar);
+    background: var(--zad-cream);
+    color: var(--zad-green-dark);
+    direction: rtl;
+  }
+
+  .nav {
+    background: var(--zad-green-dark);
+    padding: 0;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav button {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.6);
+    font-family: var(--font-ar);
+    font-size: 13px;
+    padding: 14px 18px;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .nav button.active, .nav button:hover {
+    color: var(--zad-mango-light);
+    border-bottom-color: var(--zad-mango-light);
+  }
+
+  .page { display: none; padding: 32px 24px; max-width: 680px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  h1 { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--zad-green-dark); line-height: 1.3; }
+  h2 { font-size: 18px; font-weight: 700; color: var(--zad-green-dark); margin-bottom: 6px; }
+  h3 { font-size: 15px; font-weight: 500; color: var(--zad-green-mid); margin-bottom: 8px; }
+  p { font-size: 14px; line-height: 1.8; color: #3a3a3a; }
+  .muted { font-size: 13px; color: #777; margin-top: 4px; }
+
+  .section { margin-bottom: 36px; }
+  .divider { border: none; border-top: 0.5px solid rgba(30,77,43,0.15); margin: 28px 0; }
+
+  /* Hero */
+  .hero {
+    background: var(--zad-green-dark);
+    border-radius: 16px;
+    padding: 40px 32px;
+    margin-bottom: 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(212,144,10,0.08);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -20px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(78,175,122,0.1);
+  }
+  .hero-logo-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--zad-beige);
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--zad-green-dark);
+    font-family: var(--font-ar);
+    position: relative; z-index: 1;
+  }
+  .hero h1 { color: var(--zad-beige); font-size: 22px; margin-bottom: 8px; position: relative; z-index: 1; }
+  .hero p { color: rgba(245,239,224,0.7); font-size: 13px; position: relative; z-index: 1; }
+  .hero-tagline {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 6px 20px;
+    border: 1px solid rgba(212,144,10,0.5);
+    border-radius: 20px;
+    color: var(--zad-mango-light);
+    font-size: 13px;
+    position: relative; z-index: 1;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--zad-white);
+    border-radius: 12px;
+    border: 0.5px solid rgba(30,77,43,0.12);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+  .card-grid .card { margin-bottom: 0; }
+
+  /* Colors */
+  .color-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .color-swatch {
+    flex: 1; min-width: 80px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 0.5px solid rgba(0,0,0,0.08);
+  }
+  .swatch-block { height: 64px; }
+  .swatch-info { padding: 8px 10px; background: var(--zad-white); }
+  .swatch-name { font-size: 12px; font-weight: 500; color: var(--zad-green-dark); }
+  .swatch-hex { font-size: 11px; color: #888; font-family: monospace; }
+  .swatch-role { font-size: 10px; color: #aaa; margin-top: 2px; }
+
+  /* Typography */
+  .type-sample {
+    background: var(--zad-white);
+    border-radius: 12px;
+    border: 0.5px solid rgba(30,77,43,0.12);
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .font-ar-display { font-family: var(--font-ar); font-size: 28px; font-weight: 700; color: var(--zad-green-dark); line-height: 1.4; }
+  .font-ar-body { font-family: var(--font-ar); font-size: 16px; font-weight: 400; color: #3a3a3a; line-height: 1.8; }
+  .font-ar-caption { font-family: var(--font-ar); font-size: 13px; font-weight: 300; color: #888; }
+  .font-en-display { font-family: var(--font-display); font-size: 26px; font-weight: 700; color: var(--zad-green-dark); letter-spacing: 1px; }
+  .font-tag { display: inline-block; background: var(--zad-beige); color: var(--zad-earth); font-size: 11px; padding: 3px 10px; border-radius: 20px; margin-top: 8px; }
+
+  /* Logo grid */
+  .logo-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .logo-cell {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 12px 14px;
+    min-height: 110px;
+    position: relative;
+  }
+  .logo-cell .label { font-size: 10px; margin-top: 12px; opacity: 0.7; text-align: center; }
+  .logo-mark {
+    width: 48px; height: 56px;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* SVG Logo Inline */
+  .logo-svg { width: 52px; height: 60px; }
+  .logo-text-ar { font-family: var(--font-ar); font-weight: 700; font-size: 16px; }
+  .logo-text-en { font-family: var(--font-display); font-size: 9px; letter-spacing: 2px; }
+
+  /* Packaging mockup */
+  .pkg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .pkg-card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+  }
+  .pkg-front {
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 200px;
+    text-align: center;
+  }
+  .pkg-brand { font-family: var(--font-ar); font-weight: 700; font-size: 22px; }
+  .pkg-tagline-small { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+  .pkg-product-name { font-family: var(--font-ar); font-weight: 700; font-size: 14px; margin-top: 8px; }
+  .pkg-sub { font-size: 10px; opacity: 0.7; margin-top: 3px; }
+  .pkg-badge {
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-size: 10px;
+    margin-top: 10px;
+    opacity: 0.85;
+  }
+  .pkg-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 8px auto;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  /* Icon set */
+  .icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .icon-cell {
+    background: var(--zad-white);
+    border-radius: 12px;
+    border: 0.5px solid rgba(30,77,43,0.12);
+    padding: 16px 8px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  .icon-cell svg { width: 32px; height: 32px; }
+  .icon-label { font-size: 11px; color: #777; }
+
+  /* Brand voice */
+  .voice-card {
+    background: var(--zad-white);
+    border-right: 3px solid var(--zad-green-mid);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .voice-do { border-right-color: var(--zad-green-mid); }
+  .voice-dont { border-right-color: #e74c3c; }
+  .voice-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+  .voice-do .voice-tag { color: var(--zad-green-mid); }
+  .voice-dont .voice-tag { color: #e74c3c; }
+
+  /* Social mockup */
+  .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .social-post {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 0.5px solid rgba(30,77,43,0.12);
+  }
+  .post-img {
+    height: 100px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .post-footer { background: var(--zad-white); padding: 10px 12px; }
+  .post-account { font-size: 11px; font-weight: 700; color: var(--zad-green-dark); }
+  .post-caption { font-size: 11px; color: #666; margin-top: 3px; line-height: 1.5; }
+
+  /* Values */
+  .value-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--zad-white);
+    border: 0.5px solid rgba(30,77,43,0.15);
+    border-radius: 30px;
+    padding: 8px 16px;
+    margin: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--zad-green-dark);
+  }
+  .value-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--zad-mango); }
+
+  /* Patterns */
+  .pattern-strip {
+    height: 80px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Usage rules */
+  .rule-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .rule-box {
+    border-radius: 10px;
+    padding: 14px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 8px;
+    font-size: 12px;
+  }
+  .rule-ok { background: rgba(46,125,79,0.08); color: var(--zad-green-dark); }
+  .rule-no { background: rgba(231,76,60,0.08); color: #c0392b; }
+  .rule-badge { font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 2px 10px; border-radius: 20px; }
+  .ok-badge { background: rgba(46,125,79,0.15); color: var(--zad-green-mid); }
+  .no-badge { background: rgba(231,76,60,0.12); color: #e74c3c; }
+
+  .spec-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 0.5px solid rgba(30,77,43,0.1); }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-key { font-size: 13px; color: #666; }
+  .spec-val { font-size: 13px; font-weight: 500; color: var(--zad-green-dark); font-family: monospace; }
+</style>
+
+<nav class="nav">
+  <button class="active" onclick="showPage('overview')">نظرة عامة</button>
+  <button onclick="showPage('colors')">الألوان</button>
+  <button onclick="showPage('typography')">الخطوط</button>
+  <button onclick="showPage('logo')">الشعار</button>
+  <button onclick="showPage('packaging')">العبوات</button>
+  <button onclick="showPage('icons')">الأيقونات</button>
+  <button onclick="showPage('social')">التواصل</button>
+  <button onclick="showPage('voice')">الصوت</button>
+  <button onclick="showPage('rules')">قواعد الاستخدام</button>
+</nav>
+
+<!-- OVERVIEW -->
+<div class="page active" id="page-overview">
+  <div class="hero">
+    <div class="hero-logo-circle">زاد</div>
+    <h1>دليل الهوية البصرية</h1>
+    <p>مشروع زاد – منتجات طبيعية من بذرة المانجا</p>
+    <div class="hero-tagline">من بذرة.. بنصنع أثر</div>
+  </div>
+
+  <div class="section">
+    <h2>جوهر العلامة</h2>
+    <p class="muted" style="margin-bottom:16px;">زاد هو براند طبيعي يحوّل بذرة المانجا – عنصر مهمل – إلى قيمة حقيقية.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:4px; margin-bottom:20px;">
+      <span class="value-pill"><span class="value-dot"></span>الحفظ الطبيعي</span>
+      <span class="value-pill"><span class="value-dot" style="background:var(--zad-green-light)"></span>الاستدامة</span>
+      <span class="value-pill"><span class="value-dot" style="background:var(--zad-earth)"></span>الأصل النقي</span>
+      <span class="value-pill"><span class="value-dot" style="background:var(--zad-green-dark)"></span>الجودة</span>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>المنتجات الأساسية</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>🌾 المادة الحافظة</h3>
+        <p>مادة حافظة طبيعية تُطيل عمر المخبوزات وتحافظ على الطعم والقوام دون آثار جانبية.</p>
+        <p class="muted" style="margin-top:8px;">الجمهور: أصحاب المخابز</p>
+      </div>
+      <div class="card">
+        <h3>✨ زبدة الترطيب</h3>
+        <p>منتج تجميلي طبيعي يرطب البشرة ويغذيها من مصدر نباتي أصيل.</p>
+        <p class="muted" style="margin-top:8px;">الجمهور: الأمهات</p>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>الشخصية البصرية</h2>
+    <div class="card">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span style="background:var(--zad-green-dark);color:var(--zad-beige);padding:6px 14px;border-radius:20px;font-size:12px;">حكيم</span>
+        <span style="background:var(--zad-green-mid);color:white;padding:6px 14px;border-radius:20px;font-size:12px;">موثوق</span>
+        <span style="background:var(--zad-mango);color:white;padding:6px 14px;border-radius:20px;font-size:12px;">بسيط وذكي</span>
+        <span style="background:var(--zad-earth);color:white;padding:6px 14px;border-radius:20px;font-size:12px;">أصيل</span>
+        <span style="background:var(--zad-beige);color:var(--zad-green-dark);border:0.5px solid rgba(30,77,43,0.2);padding:6px 14px;border-radius:20px;font-size:12px;">دافئ</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>الرسالة والشعار</h2>
+    <div class="card" style="text-align:center; padding:28px;">
+      <p style="font-size:22px; font-weight:700; color:var(--zad-green-dark); margin-bottom:12px;">"من قلب الطبيعة... حلول ذكية تدوم"</p>
+      <p style="font-size:14px; color:var(--zad-mango); font-weight:500;">زاد... ليبقى أصل الخير</p>
+    </div>
+  </div>
+</div>
+
+<!-- COLORS -->
+<div class="page" id="page-colors">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">لوحة الألوان الرئيسية</h2>
+
+    <div class="color-row">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#1E4D2B;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أخضر الغابة</div>
+          <div class="swatch-hex">#1E4D2B</div>
+          <div class="swatch-role">اللون الأساسي</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#2E7D4F;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أخضر الطبيعة</div>
+          <div class="swatch-hex">#2E7D4F</div>
+          <div class="swatch-role">داعم رئيسي</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#4CAF7A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أخضر فاتح</div>
+          <div class="swatch-hex">#4CAF7A</div>
+          <div class="swatch-role">تأكيدي</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-row">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#D4900A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">ذهبي المانجا</div>
+          <div class="swatch-hex">#D4900A</div>
+          <div class="swatch-role">لون التمييز</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#F2B827;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أصفر المانجا</div>
+          <div class="swatch-hex">#F2B827</div>
+          <div class="swatch-role">مكمّل دافئ</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#8B6340;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">بني التراب</div>
+          <div class="swatch-hex">#8B6340</div>
+          <div class="swatch-role">بذرة / أرض</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-row">
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#F5EFE0;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">كريم الأرض</div>
+          <div class="swatch-hex">#F5EFE0</div>
+          <div class="swatch-role">خلفية دافئة</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#FAF6EE;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">كريم فاتح</div>
+          <div class="swatch-hex">#FAF6EE</div>
+          <div class="swatch-role">خلفية رئيسية</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-block" style="background:#FFFFFF; border:0.5px solid #eee;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">أبيض نقي</div>
+          <div class="swatch-hex">#FFFFFF</div>
+          <div class="swatch-role">نقاء / بياض</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>تطبيق الألوان</h2>
+    <div class="card" style="margin-bottom:12px; background:var(--zad-green-dark); color:var(--zad-beige);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight:700; font-size:16px;">زاد</div>
+          <div style="font-size:11px; opacity:0.7; margin-top:2px;">من الطبيعة لمخبزك</div>
+        </div>
+        <div style="background:var(--zad-mango); color:white; padding:6px 16px; border-radius:20px; font-size:12px; font-weight:500;">تواصل معنا</div>
+      </div>
+    </div>
+    <p class="muted">الأخضر الداكن يُستخدم للخلفيات الرئيسية على العبوات والمطبوعات الرسمية. الذهبي يُستخدم للنداءات والعناصر المميزة فقط.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>نسب الاستخدام</h2>
+    <div class="card">
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span style="font-size:13px;">الأخضر الداكن</span><span style="font-size:13px; font-weight:500;">60%</span></div>
+        <div style="height:8px; border-radius:4px; background:#eee; overflow:hidden;"><div style="width:60%; height:100%; background:var(--zad-green-dark); border-radius:4px;"></div></div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span style="font-size:13px;">الكريم والأبيض</span><span style="font-size:13px; font-weight:500;">25%</span></div>
+        <div style="height:8px; border-radius:4px; background:#eee; overflow:hidden;"><div style="width:25%; height:100%; background:var(--zad-beige); border-radius:4px; border:0.5px solid rgba(0,0,0,0.1);"></div></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;"><span style="font-size:13px;">الذهبي / البني</span><span style="font-size:13px; font-weight:500;">15%</span></div>
+        <div style="height:8px; border-radius:4px; background:#eee; overflow:hidden;"><div style="width:15%; height:100%; background:var(--zad-mango); border-radius:4px;"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TYPOGRAPHY -->
+<div class="page" id="page-typography">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">منظومة الخطوط</h2>
+
+    <div class="type-sample">
+      <span class="font-tag">خط العربية الأساسي</span>
+      <div class="font-ar-display" style="margin-top:12px;">تاجوال – Tajawal</div>
+      <div style="font-family:var(--font-ar); font-size:15px; color:#666; margin-top:6px; line-height:1.8;">حفظ طبيعي آمن من قلب الطبيعة</div>
+      <div class="font-ar-caption" style="margin-top:8px;">تفاصيل المنتج ومعلومات الاستخدام والمحتوى التسويقي</div>
+      <hr style="border:none; border-top:0.5px solid #eee; margin:14px 0;">
+      <div style="display:flex; gap:20px; font-family:var(--font-ar); font-size:12px; color:#999;">
+        <span>خفيف 300</span>
+        <span style="font-weight:400;">عادي 400</span>
+        <span style="font-weight:500;">متوسط 500</span>
+        <span style="font-weight:700;">عريض 700</span>
+      </div>
+    </div>
+
+    <div class="type-sample">
+      <span class="font-tag">خط الإنجليزية / العناوين</span>
+      <div class="font-en-display" style="margin-top:12px;">Playfair Display</div>
+      <div style="font-family:var(--font-display); font-size:16px; color:#666; margin-top:6px; letter-spacing:0.5px;">ZAD – Natural Preservation</div>
+      <hr style="border:none; border-top:0.5px solid #eee; margin:14px 0;">
+      <div style="display:flex; gap:20px; font-family:var(--font-display); font-size:12px; color:#999;">
+        <span>Regular 400</span>
+        <span style="font-weight:700;">Bold 700</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>التسلسل الهرمي للنصوص</h3>
+      <div class="spec-row">
+        <span class="spec-key">H1 – العنوان الرئيسي</span>
+        <span class="spec-val">28–32px / 700</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">H2 – عنوان ثانوي</span>
+        <span class="spec-val">20–22px / 700</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">H3 – عنوان قسم</span>
+        <span class="spec-val">16–18px / 500</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Body – نص أساسي</span>
+        <span class="spec-val">14–16px / 400</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Caption – نص صغير</span>
+        <span class="spec-val">11–13px / 300</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGO -->
+<div class="page" id="page-logo">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">استخدامات الشعار</h2>
+
+    <div class="logo-grid">
+      <div class="logo-cell" style="background:var(--zad-cream); border:0.5px solid rgba(30,77,43,0.12);">
+        <svg class="logo-svg" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="#F5EFE0" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#D4900A"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#2E7D4F" opacity="0.8"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#8B6340"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#1E4D2B">زاد</text>
+        </svg>
+        <div class="logo-text-en" style="color:#666; font-size:8px; letter-spacing:2px; margin-top:2px;">ZAD</div>
+        <div class="label" style="color:#666;">رأسي – ألوان كاملة</div>
+      </div>
+
+      <div class="logo-cell" style="background:var(--zad-green-dark);">
+        <svg class="logo-svg" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="rgba(245,239,224,0.15)" stroke="rgba(245,239,224,0.5)" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#F2B827"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="rgba(245,239,224,0.6)"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="rgba(245,239,224,0.4)"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#F5EFE0">زاد</text>
+        </svg>
+        <div class="logo-text-en" style="color:rgba(245,239,224,0.6); font-size:8px; letter-spacing:2px; margin-top:2px;">ZAD</div>
+        <div class="label" style="color:rgba(245,239,224,0.5);">عكسي – خلفية داكنة</div>
+      </div>
+
+      <div class="logo-cell" style="background:var(--zad-beige); border:0.5px solid rgba(30,77,43,0.12);">
+        <svg class="logo-svg" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="none" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#1E4D2B"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#1E4D2B" opacity="0.7"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#1E4D2B" opacity="0.5"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#1E4D2B">زاد</text>
+        </svg>
+        <div class="logo-text-en" style="color:#1E4D2B; font-size:8px; letter-spacing:2px; margin-top:2px; opacity:0.6;">ZAD</div>
+        <div class="label" style="color:#666;">أحادي – أخضر</div>
+      </div>
+    </div>
+
+    <div class="logo-grid">
+      <div class="logo-cell" style="background:var(--zad-cream); border:0.5px solid rgba(30,77,43,0.12); flex-direction:row; gap:12px; padding:16px;">
+        <svg width="40" height="48" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="#F5EFE0" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#D4900A"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#2E7D4F" opacity="0.8"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#8B6340"/>
+        </svg>
+        <div style="text-align:right;">
+          <div style="font-family:var(--font-ar); font-weight:700; font-size:22px; color:var(--zad-green-dark);">زاد</div>
+          <div style="font-family:var(--font-display); font-size:10px; letter-spacing:2px; color:#666;">ZAD</div>
+        </div>
+        <div class="label" style="position:absolute; bottom:8px; left:0; right:0; color:#666;">أفقي</div>
+      </div>
+
+      <div class="logo-cell" style="background:var(--zad-beige); border:0.5px solid rgba(30,77,43,0.12);">
+        <svg width="52" height="52" viewBox="0 0 52 52" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="#F5EFE0" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#D4900A"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#2E7D4F" opacity="0.8"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#8B6340"/>
+        </svg>
+        <div class="label" style="color:#666;">أيقونة / رمز</div>
+      </div>
+
+      <div class="logo-cell" style="background:var(--zad-mango); ">
+        <svg class="logo-svg" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="white"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="rgba(255,255,255,0.7)"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="rgba(255,255,255,0.5)"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="white">زاد</text>
+        </svg>
+        <div class="label" style="color:rgba(255,255,255,0.7);">على خلفية ذهبية</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section">
+    <h2>المساحة الآمنة</h2>
+    <div class="card" style="display:flex; align-items:center; justify-content:center; padding:30px; background:var(--zad-cream);">
+      <div style="border:1px dashed rgba(30,77,43,0.3); padding:20px; border-radius:4px; position:relative;">
+        <div style="position:absolute; top:-14px; left:50%; transform:translateX(-50%); background:var(--zad-cream); padding:0 6px; font-size:11px; color:#888;">المساحة الآمنة = عرض الأيقونة × 0.25</div>
+        <svg width="52" height="60" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="#F5EFE0" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#D4900A"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#2E7D4F" opacity="0.8"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#8B6340"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#1E4D2B">زاد</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGING -->
+<div class="page" id="page-packaging">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">تصميم العبوات</h2>
+
+    <div class="pkg-row">
+      <!-- Product 1: Preservative -->
+      <div class="pkg-card" style="background:var(--zad-green-dark);">
+        <div class="pkg-front">
+          <div>
+            <div class="pkg-brand" style="color:var(--zad-beige);">زاد</div>
+            <div class="pkg-tagline-small" style="color:rgba(245,239,224,0.6);">ZAD</div>
+          </div>
+          <div class="pkg-circle" style="background:rgba(212,144,10,0.2); color:var(--zad-mango-light);">🌾</div>
+          <div>
+            <div class="pkg-product-name" style="color:var(--zad-beige);">مادة حافظة طبيعية</div>
+            <div class="pkg-sub" style="color:rgba(245,239,224,0.6);">من بذرة المانجا</div>
+            <div class="pkg-badge" style="color:var(--zad-mango-light); border-color:rgba(242,184,39,0.4);">للمخبوزات</div>
+          </div>
+          <div>
+            <div style="font-size:9px; color:rgba(245,239,224,0.4); margin-top:10px;">مخبوزات بتدوم.. بلمسة من الطبيعة</div>
+            <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+              <span style="font-size:9px; color:rgba(245,239,224,0.4); border:0.5px solid rgba(245,239,224,0.2); padding:2px 8px; border-radius:10px;">طبيعي 100%</span>
+              <span style="font-size:9px; color:rgba(245,239,224,0.4); border:0.5px solid rgba(245,239,224,0.2); padding:2px 8px; border-radius:10px;">آمن</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2: Moisturizer -->
+      <div class="pkg-card" style="background:var(--zad-beige);">
+        <div class="pkg-front">
+          <div>
+            <div class="pkg-brand" style="color:var(--zad-green-dark);">زاد</div>
+            <div class="pkg-tagline-small" style="color:rgba(30,77,43,0.5);">ZAD</div>
+          </div>
+          <div class="pkg-circle" style="background:rgba(30,77,43,0.1); color:var(--zad-green-dark);">✨</div>
+          <div>
+            <div class="pkg-product-name" style="color:var(--zad-green-dark);">زبدة الترطيب</div>
+            <div class="pkg-sub" style="color:rgba(30,77,43,0.6);">Mango Butter Cream</div>
+            <div class="pkg-badge" style="color:var(--zad-earth); border-color:rgba(139,99,64,0.3);">للبشرة</div>
+          </div>
+          <div>
+            <div style="font-size:9px; color:rgba(30,77,43,0.4); margin-top:10px;">ترطيب طبيعي من مصدر نباتي</div>
+            <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+              <span style="font-size:9px; color:rgba(30,77,43,0.5); border:0.5px solid rgba(30,77,43,0.2); padding:2px 8px; border-radius:10px;">نباتي</span>
+              <span style="font-size:9px; color:rgba(30,77,43,0.5); border:0.5px solid rgba(30,77,43,0.2); padding:2px 8px; border-radius:10px;">مرطب</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="muted">العبوة الداكنة للمنتج الغذائي (المادة الحافظة) تعكس الموثوقية والاحترافية. العبوة الفاتحة لمنتج التجميل تعكس النقاء والرقة.</p>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section">
+    <h2>مواصفات الطباعة</h2>
+    <div class="card">
+      <div class="spec-row"><span class="spec-key">نموذج الألوان</span><span class="spec-val">CMYK للطباعة</span></div>
+      <div class="spec-row"><span class="spec-key">دقة الطباعة</span><span class="spec-val">300 DPI</span></div>
+      <div class="spec-row"><span class="spec-key">نوع الورق</span><span class="spec-val">مطفي / Matte</span></div>
+      <div class="spec-row"><span class="spec-key">الشعار – الحد الأدنى</span><span class="spec-val">20mm عرض</span></div>
+      <div class="spec-row"><span class="spec-key">صيغ الملفات</span><span class="spec-val">AI, PDF, PNG</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ICONS -->
+<div class="page" id="page-icons">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">الأيقونات الداعمة</h2>
+
+    <div class="icon-grid">
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <ellipse cx="16" cy="14" rx="10" ry="11" fill="none" stroke="#2E7D4F" stroke-width="1.5"/>
+          <path d="M10 20 Q16 26 22 20" fill="none" stroke="#D4900A" stroke-width="1.5"/>
+          <circle cx="16" cy="9" r="3" fill="#D4900A"/>
+        </svg>
+        <span class="icon-label">بذرة المانجا</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 4 Q8 10 8 18 Q8 26 16 28 Q24 26 24 18 Q24 10 16 4Z" fill="none" stroke="#2E7D4F" stroke-width="1.5"/>
+          <path d="M16 12 Q12 16 12 20" fill="none" stroke="#4CAF7A" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="icon-label">طبيعي / نقي</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="6" y="14" width="20" height="14" rx="3" fill="none" stroke="#1E4D2B" stroke-width="1.5"/>
+          <path d="M10 14 V10 Q10 4 16 4 Q22 4 22 10 V14" fill="none" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="16" cy="21" r="2" fill="#D4900A"/>
+        </svg>
+        <span class="icon-label">آمن ومحفوظ</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M6 22 Q10 10 16 8 Q22 10 26 22" fill="none" stroke="#2E7D4F" stroke-width="1.5"/>
+          <path d="M10 22 L22 22" stroke="#8B6340" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M8 25 L24 25" stroke="#8B6340" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="icon-label">الخبز / المخبز</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="10" fill="none" stroke="#2E7D4F" stroke-width="1.5"/>
+          <path d="M16 8 V16 L21 21" stroke="#D4900A" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="icon-label">عمر أطول</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M8 24 Q8 10 16 8 Q24 10 24 24" fill="none" stroke="#2E7D4F" stroke-width="1.5"/>
+          <path d="M12 24 Q12 16 16 14 Q20 16 20 24" fill="none" stroke="#4CAF7A" stroke-width="1.5"/>
+          <line x1="8" y1="24" x2="24" y2="24" stroke="#1E4D2B" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="icon-label">استدامة</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 4 C10 8 6 14 6 20 C6 26 10 28 16 28 C22 28 26 26 26 20 C26 14 22 8 16 4Z" fill="none" stroke="#2E7D4F" stroke-width="1.5"/>
+          <path d="M12 20 L15 23 L22 14" stroke="#4CAF7A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="icon-label">جودة مضمونة</span>
+      </div>
+      <div class="icon-cell">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="9" fill="none" stroke="#D4900A" stroke-width="1.5"/>
+          <path d="M12 14 Q14 10 16 14 Q18 18 20 14" fill="none" stroke="#D4900A" stroke-width="1.2"/>
+          <path d="M10 19 Q13 22 16 19 Q19 22 22 19" fill="none" stroke="#D4900A" stroke-width="1.2"/>
+        </svg>
+        <span class="icon-label">طعم محفوظ</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h2 style="margin-bottom:16px;">الأنماط الزخرفية</h2>
+
+    <div class="pattern-strip" style="background:var(--zad-green-dark);">
+      <svg width="100%" height="80" viewBox="0 0 400 80" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="leaves" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+            <ellipse cx="20" cy="20" rx="8" ry="12" fill="none" stroke="rgba(245,239,224,0.12)" stroke-width="1"/>
+            <circle cx="20" cy="10" r="3" fill="rgba(212,144,10,0.15)"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="80" fill="url(#leaves)"/>
+        <text x="200" y="46" text-anchor="middle" font-family="Tajawal" font-size="13" fill="rgba(245,239,224,0.4)">نمط البذرة والأوراق</text>
+      </svg>
+    </div>
+
+    <div class="pattern-strip" style="background:var(--zad-beige);">
+      <svg width="100%" height="80" viewBox="0 0 400 80" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="2" fill="rgba(30,77,43,0.08)"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="80" fill="url(#dots)"/>
+        <text x="200" y="46" text-anchor="middle" font-family="Tajawal" font-size="13" fill="rgba(30,77,43,0.35)">نمط النقاط الطبيعية</text>
+      </svg>
+    </div>
+
+    <p class="muted">تُستخدم الأنماط بشكل داعم في خلفيات المواد التسويقية والعبوات وتصاميم وسائل التواصل. لا تُستخدم أبدًا فوق النصوص الرئيسية.</p>
+  </div>
+</div>
+
+<!-- SOCIAL -->
+<div class="page" id="page-social">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">التواصل الاجتماعي</h2>
+
+    <div class="social-grid">
+      <div class="social-post">
+        <div class="post-img" style="background:var(--zad-green-dark);">
+          <div style="text-align:center;">
+            <div style="font-family:var(--font-ar); font-weight:700; font-size:20px; color:var(--zad-beige);">زاد</div>
+            <div style="font-size:11px; color:var(--zad-mango-light); margin-top:4px;">خبزك يدوم أكثر 🌿</div>
+          </div>
+        </div>
+        <div class="post-footer">
+          <div class="post-account">@zad.natural</div>
+          <div class="post-caption">المادة الحافظة الطبيعية من بذرة المانجا. آمنة، فعّالة، وبدون أي تأثير على الطعم.</div>
+        </div>
+      </div>
+
+      <div class="social-post">
+        <div class="post-img" style="background:var(--zad-beige);">
+          <div style="text-align:center;">
+            <div style="font-size:28px;">🥭</div>
+            <div style="font-family:var(--font-ar); font-size:13px; font-weight:700; color:var(--zad-green-dark); margin-top:4px;">من البذرة إلى المنتج</div>
+          </div>
+        </div>
+        <div class="post-footer">
+          <div class="post-account">@zad.natural</div>
+          <div class="post-caption">الطبيعة لا تُهدر شيئًا... وكل عنصر فيها يحمل قيمة مخفية.</div>
+        </div>
+      </div>
+
+      <div class="social-post">
+        <div class="post-img" style="background:var(--zad-mango);">
+          <div style="text-align:center; padding:0 16px;">
+            <div style="font-family:var(--font-ar); font-size:14px; font-weight:700; color:white; line-height:1.5;">طبيعي، آمن، يدوم أطول</div>
+          </div>
+        </div>
+        <div class="post-footer">
+          <div class="post-account">@zad.natural</div>
+          <div class="post-caption">حل طبيعي لأصحاب المخابز في محافظة قنا.</div>
+        </div>
+      </div>
+
+      <div class="social-post">
+        <div class="post-img" style="background:var(--zad-green-dark); background:linear-gradient(135deg, #1E4D2B 0%, #2E7D4F 100%);">
+          <div style="text-align:center;">
+            <div style="font-size:9px; color:rgba(245,239,224,0.5); letter-spacing:2px; text-transform:uppercase; font-family:Tajawal;">ZAD NATURAL</div>
+            <div style="font-family:var(--font-ar); font-size:13px; color:var(--zad-mango-light); margin-top:6px; font-weight:500;">من بذرة.. بنصنع أثر</div>
+          </div>
+        </div>
+        <div class="post-footer">
+          <div class="post-account">@zad.natural</div>
+          <div class="post-caption">زبدة الترطيب الطبيعية – للبشرة المغذّاة من مصدر نباتي.</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h2>مواصفات المنصات</h2>
+    <div class="card">
+      <div class="spec-row"><span class="spec-key">بوست فيسبوك / انستجرام</span><span class="spec-val">1080×1080 px</span></div>
+      <div class="spec-row"><span class="spec-key">ستوري</span><span class="spec-val">1080×1920 px</span></div>
+      <div class="spec-row"><span class="spec-key">غلاف فيسبوك</span><span class="spec-val">820×312 px</span></div>
+      <div class="spec-row"><span class="spec-key">صورة بروفايل</span><span class="spec-val">400×400 px</span></div>
+      <div class="spec-row"><span class="spec-key">الهاشتاج الرئيسي</span><span class="spec-val">#زاد_طبيعي</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOICE -->
+<div class="page" id="page-voice">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">الصوت والنبرة</h2>
+
+    <div class="card" style="margin-bottom:20px;">
+      <h3>الصفات الرئيسية للصوت</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+        <div style="background:var(--zad-beige); border-radius:8px; padding:12px; text-align:center;">
+          <div style="font-size:20px; margin-bottom:4px;">💪</div>
+          <div style="font-size:13px; font-weight:700; color:var(--zad-green-dark);">واثق</div>
+          <div style="font-size:11px; color:#777; margin-top:2px;">Confident</div>
+        </div>
+        <div style="background:var(--zad-beige); border-radius:8px; padding:12px; text-align:center;">
+          <div style="font-size:20px; margin-bottom:4px;">🌿</div>
+          <div style="font-size:13px; font-weight:700; color:var(--zad-green-dark);">طبيعي</div>
+          <div style="font-size:11px; color:#777; margin-top:2px;">Pure</div>
+        </div>
+        <div style="background:var(--zad-beige); border-radius:8px; padding:12px; text-align:center;">
+          <div style="font-size:20px; margin-bottom:4px;">✅</div>
+          <div style="font-size:13px; font-weight:700; color:var(--zad-green-dark);">بسيط</div>
+          <div style="font-size:11px; color:#777; margin-top:2px;">Simple</div>
+        </div>
+        <div style="background:var(--zad-beige); border-radius:8px; padding:12px; text-align:center;">
+          <div style="font-size:20px; margin-bottom:4px;">🔧</div>
+          <div style="font-size:13px; font-weight:700; color:var(--zad-green-dark);">عملي</div>
+          <div style="font-size:11px; color:#777; margin-top:2px;">Practical</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:12px;">أمثلة على الرسائل</h3>
+
+    <div class="voice-card voice-do">
+      <div class="voice-tag">✓ صح</div>
+      <p style="font-size:13px; line-height:1.7;">"حل طبيعي آمن... بدون تعقيد... يحافظ على جودة خبزك"</p>
+    </div>
+    <div class="voice-card voice-do">
+      <div class="voice-tag">✓ صح</div>
+      <p style="font-size:13px; line-height:1.7;">"خبزك يدوم أطول، وطعمه زي ما هو. بدون كيمياء."</p>
+    </div>
+    <div class="voice-card voice-dont">
+      <div class="voice-tag">✗ غلط</div>
+      <p style="font-size:13px; line-height:1.7;">"منتج ثوري مبتكر يغير حياتك بأحدث التقنيات العلمية المتطورة!"</p>
+    </div>
+    <div class="voice-card voice-dont">
+      <div class="voice-tag">✗ غلط</div>
+      <p style="font-size:13px; line-height:1.7;">"مادة حافظة كيميائية معالجة وفق أعلى المعايير الدولية..."</p>
+    </div>
+
+    <hr class="divider">
+    <h2 style="margin-bottom:12px;">الكلمات المحورية</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <span style="background:rgba(30,77,43,0.08); color:var(--zad-green-dark); padding:6px 14px; border-radius:20px; font-size:13px;">طبيعي</span>
+      <span style="background:rgba(30,77,43,0.08); color:var(--zad-green-dark); padding:6px 14px; border-radius:20px; font-size:13px;">آمن</span>
+      <span style="background:rgba(30,77,43,0.08); color:var(--zad-green-dark); padding:6px 14px; border-radius:20px; font-size:13px;">يدوم</span>
+      <span style="background:rgba(30,77,43,0.08); color:var(--zad-green-dark); padding:6px 14px; border-radius:20px; font-size:13px;">بدون تعقيد</span>
+      <span style="background:rgba(212,144,10,0.1); color:var(--zad-earth); padding:6px 14px; border-radius:20px; font-size:13px;">من الطبيعة</span>
+      <span style="background:rgba(212,144,10,0.1); color:var(--zad-earth); padding:6px 14px; border-radius:20px; font-size:13px;">بذرة المانجا</span>
+      <span style="background:rgba(212,144,10,0.1); color:var(--zad-earth); padding:6px 14px; border-radius:20px; font-size:13px;">سمعتك</span>
+      <span style="background:rgba(212,144,10,0.1); color:var(--zad-earth); padding:6px 14px; border-radius:20px; font-size:13px;">جودة</span>
+    </div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="page" id="page-rules">
+  <div class="section">
+    <h2 style="margin-bottom:20px;">قواعد الاستخدام الصحيح</h2>
+
+    <h3 style="margin-bottom:12px;">الشعار – مسموح ومحظور</h3>
+    <div class="rule-row">
+      <div class="rule-box rule-ok">
+        <span class="rule-badge ok-badge">✓ مسموح</span>
+        <svg width="40" height="46" viewBox="0 0 52 60" fill="none">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="#F5EFE0" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#D4900A"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#2E7D4F" opacity="0.8"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#8B6340"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#1E4D2B">زاد</text>
+        </svg>
+        <span>الشعار كاملًا بنسبه الصحيحة</span>
+      </div>
+      <div class="rule-box rule-no">
+        <span class="rule-badge no-badge">✗ محظور</span>
+        <svg width="40" height="46" viewBox="0 0 52 60" fill="none" style="transform:scaleX(-1);">
+          <ellipse cx="26" cy="26" rx="22" ry="24" fill="#F5EFE0" stroke="#1E4D2B" stroke-width="1.5"/>
+          <circle cx="26" cy="16" r="5" fill="#D4900A"/>
+          <ellipse cx="26" cy="26" rx="8" ry="10" fill="#2E7D4F" opacity="0.8"/>
+          <rect x="16" y="31" width="20" height="8" rx="4" fill="#8B6340"/>
+          <text x="26" y="54" text-anchor="middle" font-family="Tajawal" font-weight="700" font-size="14" fill="#1E4D2B">زاد</text>
+        </svg>
+        <span>عكس الشعار أو تدويره</span>
+      </div>
+    </div>
+    <div class="rule-row">
+      <div class="rule-box rule-ok">
+        <span class="rule-badge ok-badge">✓ مسموح</span>
+        <div style="background:var(--zad-green-dark); padding:8px 16px; border-radius:6px; font-family:var(--font-ar); font-weight:700; font-size:16px; color:var(--zad-beige);">زاد</div>
+        <span>الشعار على الخلفيات المعتمدة</span>
+      </div>
+      <div class="rule-box rule-no">
+        <span class="rule-badge no-badge">✗ محظور</span>
+        <div style="background:linear-gradient(135deg,#ff6b6b,#feca57); padding:8px 16px; border-radius:6px; font-family:var(--font-ar); font-weight:700; font-size:16px; color:white;">زاد</div>
+        <span>ألوان خارج لوحة الهوية</span>
+      </div>
+    </div>
+    <div class="rule-row">
+      <div class="rule-box rule-ok">
+        <span class="rule-badge ok-badge">✓ مسموح</span>
+        <div style="font-family:var(--font-ar); font-size:24px; font-weight:700; color:var(--zad-green-dark);">زاد</div>
+        <span>الحجم المناسب مع وضوح كامل</span>
+      </div>
+      <div class="rule-box rule-no">
+        <span class="rule-badge no-badge">✗ محظور</span>
+        <div style="opacity:0.3; font-family:var(--font-ar); font-size:24px; font-weight:700; color:var(--zad-green-dark);">زاد</div>
+        <span>الشعار الباهت أو الشفاف جدًا</span>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h2 style="margin-bottom:16px;">ملخص القواعد الأساسية</h2>
+    <div class="card">
+      <div class="spec-row">
+        <span class="spec-key">الحد الأدنى لحجم الشعار</span>
+        <span class="spec-val">20mm / 60px</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">المساحة الآمنة</span>
+        <span class="spec-val">0.25 × عرض الشعار</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">الخلفيات المعتمدة</span>
+        <span class="spec-val">أخضر داكن / كريم / أبيض</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">لا يُعدَّل الشعار</span>
+        <span class="spec-val">لا تدوير / لا تمديد</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">الألوان المعتمدة فقط</span>
+        <span class="spec-val">لوحة الهوية البصرية</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">الخط المعتمد</span>
+        <span class="spec-val">تاجوال + Playfair</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
